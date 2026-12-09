@@ -10,5 +10,4 @@ storage/
 .DS_Store
 Thumbs.db
 .idea/
-.cursor/
 *.local

@@ -1,0 +1,18 @@
+{
+    "mcpServers":{
+        "customers-mcp": {
+            //"command": "node",
+            //node 24 está no fnm entao o comando do node precisa apontar para essa versao
+            //minha versao padrao é a 22
+            "command": "C:/Users/Favaro/AppData/Roaming/fnm/node-versions/v24.14.0/installation/node.exe",            
+            "args": [
+                "--experimental-strip-types", "./src/index.ts"
+            ],
+            "env": {
+                // "SERVICE_TOKEN": "ADMIN_SERVICE_TOKEN" //ADMIN
+                "SERVICE_TOKEN": "MEMBER_SERVICE_TOKEN" //MEMBER
+            },
+            "disabled": false
+        }
+    }
+}
