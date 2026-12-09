@@ -56,7 +56,7 @@ O que entrou aqui:
 - Testes de prompt e de resource sobem o MCP com token dummy, sem pedir service token na API.
 - Testes de tools no padrão do módulo 5, mais os casos de token inválido, id inválido e rate limit desta aula.
 
-A spec está em `specs/customers-mcp/prompts-resources-e-testes-do-modulo-5/`.
+A spec está em `specs/customers-mcp/prompts-resources-e-testes-do-modulo-5/`. O README de `customers-mcp-template` deixa de descrever o CypherSuite e lista as mesmas tools e prompts.
 
 ## API
 
