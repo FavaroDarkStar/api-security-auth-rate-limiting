@@ -1,4 +1,6 @@
-# @erickwendel/ew-customers-mcp
+# @favaro/ew-customers-mcp
+
+Template original de Erick Wendel, modificado por Favaro.
 
 Servidor MCP deste repositório de estudos. A visão do módulo 6, da API autenticada e de como subir os dois projetos está no [README da raiz](../README.md).
 

@@ -1,7 +1,7 @@
 {
   "name": "@favaro/ew-customers-mcp",
   "version": "0.0.1",
-  "description": "MCP server that exposes a customer CRUD API as tools for use with GitHub Copilot and other MCP-compatible agents",
+  "description": "MCP server that exposes a customer CRUD API as tools for use with GitHub Copilot and other MCP-compatible agents. Original template by Erick Wendel, modified by favaro.",
   "main": "index.js",
   "bin": {
     "ew-customers-mcp": "./src/index.ts"
@@ -22,7 +22,7 @@
     "test:e2e": "node --inspect --test tests/**/*e2e.test.ts"
   },
   "keywords": [],
-  "author": "favaro",
+  "author": "Erick Wendel, modified by favaro",
   "license": "ISC",
   "type": "module",
   "engines": {
