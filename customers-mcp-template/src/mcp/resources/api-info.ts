@@ -23,6 +23,7 @@ Customers API
     PUT    /customers/:id      — update customer  { name, phone }
     DELETE /customers/:id      — delete customer
 
+  MCP tools: list_customers, create_customer, get_customer, update_customer, delete_customer
   Customer shape: { _id: string, name: string, phone: string }
 `.trim(),
                 },

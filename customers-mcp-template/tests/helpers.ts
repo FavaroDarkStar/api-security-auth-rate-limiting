@@ -18,7 +18,7 @@ export async function getServiceToken(): Promise<string> {
   return serviceToken
 }
 
-export async function createTestClient (serviceToken: string) {
+export async function createTestClient (serviceToken = 'prompt-resource-test-token') {
   const transport = new StdioClientTransport({
     command: 'node',
     args: ['--experimental-strip-types', 'src/index.ts'],

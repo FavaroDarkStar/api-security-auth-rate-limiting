@@ -32,7 +32,7 @@ export const CustomerMutationSchema = z.object({
     Structured content does not match tool's output schema:
     data must NOT have additional properties"
     */
-    customer: CustomerSchema.optional().describe("The found customer"),
+    customer: CustomerSchema.nullable().optional().describe("The found customer"),
     customers: z.array(CustomerSchema).optional().describe("List of customers"),
 })
 
