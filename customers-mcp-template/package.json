@@ -1,5 +1,5 @@
 {
-  "name": "@erickwendel/ew-customers-mcp",
+  "name": "@favaro/ew-customers-mcp",
   "version": "0.0.1",
   "description": "MCP server that exposes a customer CRUD API as tools for use with GitHub Copilot and other MCP-compatible agents",
   "main": "index.js",
@@ -22,7 +22,7 @@
     "test:e2e": "node --inspect --test tests/**/*e2e.test.ts"
   },
   "keywords": [],
-  "author": "erickwendel",
+  "author": "favaro",
   "license": "ISC",
   "type": "module",
   "engines": {
@@ -31,6 +31,6 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
     "@types/node": "^24.11.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   }
 }
