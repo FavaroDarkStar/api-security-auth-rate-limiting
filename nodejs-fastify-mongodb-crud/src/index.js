@@ -1,7 +1,9 @@
 import Fastify from 'fastify'
 import fastifyJwt from '@fastify/jwt'
+import fastifyRateLimit from '@fastify/rate-limit'
 import { getDb } from './db.js'
 import { ObjectId } from 'mongodb'
+import { JWT_SECRET, initAuthRoute, rateLimitOptions, requireRole } from './auth.js'
 
 const isTestEnv = process.env.NODE_ENV === 'test';
 if (!isTestEnv && !process.env.DB_NAME) {
@@ -10,6 +12,9 @@ if (!isTestEnv && !process.env.DB_NAME) {
 }
 
 const fastify = Fastify({})
+await fastify.register(fastifyJwt, {secret: JWT_SECRET,})
+await fastify.register(fastifyRateLimit, rateLimitOptions)
+initAuthRoute(fastify)
 
 const { dbClient, collections: { dbUsers } } = await getDb()
 
@@ -73,6 +78,7 @@ fastify.get('/v1/customers/:id', {
 })
 
 fastify.post('/v1/customers', {
+    preHandler: [ requireRole('admin')],
     schema: {
         body: {
             type: 'object',
@@ -99,6 +105,7 @@ fastify.post('/v1/customers', {
 })
 
 fastify.put('/v1/customers/:id', {
+    preHandler: [ requireRole('admin')],
     schema: {
         body: {
             type: 'object',
@@ -149,6 +156,7 @@ fastify.put('/v1/customers/:id', {
 })
 
 fastify.delete('/v1/customers/:id', {
+    preHandler: [ requireRole('admin')],
     schema: {
         response: {
             200: {
@@ -218,30 +226,39 @@ if (!isTestEnv) {
 export const server = fastify
 
 
-// import { authUsers } from './auth.js'
+// import { authUsers, ADMIN_SUPER_SECRET } from './auth.js'
 
 // const adminUser = authUsers.at(0)
 // const memberUser = authUsers.at(1)
-// const user = adminUser
+// const user = adminUser//memberUser
 
 // console.log(user)
 
 // const authResponse = await fastify.inject({
 //     method: 'POST',
-//     url: `/v1/auth/login`,
-//     payload: user,
+//     url: `/v1/auth/service-token`,
+//     payload: {...user, adminSuperSecret: ADMIN_SUPER_SECRET},
 // })
-// const { token } = await authResponse.json()
-// console.log(token)
+// const { role, serviceToken } = await authResponse.json()
+
+// console.log(role, serviceToken)
 
 // const createCustomerResponse = await fastify.inject({
 //     method: 'POST',
 //     url: `/v1/customers`,
 //     headers: {
-//         'Authorization': `bearer ${token}`
+//         'Authorization': `bearer ${serviceToken}`
 //     },
-//     payload: { name: 'test', phone: 'test' },
+//     payload: { name: 'test', phone: '13456' },
+// })
+// const createCustomerResponse2 = await fastify.inject({
+//     method: 'POST',
+//     url: `/v1/customers`,
+//     headers: {
+//         'Authorization': `bearer ${serviceToken}`
+//     },
+//     payload: { name: 'test', phone: '13456' },
 // })
 
 // console.log(' createCustomerResponse ', await createCustomerResponse.json())
-
+// console.log(' createCustomerResponse2 ', await createCustomerResponse2.json())

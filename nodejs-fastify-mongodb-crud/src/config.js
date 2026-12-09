@@ -6,7 +6,7 @@ const dbUser = process.env.DB_USER || 'root'
 const dbPassword = process.env.DB_PASSWORD || 'example'
 const dbHost = process.env.DB_HOST || 'localhost'
 const dbPort = process.env.DB_PORT || '27017'
-const dbName = process.env.DB_NAME || `${randomName}-test`
+const dbName = process.env.DB_NAME?.trim() || `${randomName}-test`
 
 const config = {
     dbName,
