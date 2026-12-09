@@ -2,7 +2,7 @@
 
 Projeto de estudos da pós-graduação em **Engenharia de Software com IA Aplicada** (UniPDS), disciplina **Model Context Protocol (MCP)**, **módulo 6**.
 
-No material da disciplina, este módulo é a Unidade 6, *Segurança e Governança em MCPs*. O ponto de partida foi o template da aula (`07-api-security-auth-rate-limiting-template`). Este repositório registra o que o professor construiu em aula: JWT e RBAC na API, service tokens, rate limiting e o servidor MCP autenticado.
+No material da disciplina, este módulo é a Unidade 6, *Segurança e Governança em MCPs*. O ponto de partida foi o template da aula (`07-api-security-auth-rate-limiting-template`). A aula entregou JWT, RBAC, service tokens, rate limiting e o MCP autenticado. Depois da aula, o complemento de prompts, resource e testes do módulo 5 (`your-legacy-api-as-mcp`) veio para este servidor MCP, no kebab-case e com `SERVICE_TOKEN` deste projeto.
 
 ## O que tem aqui
 
@@ -29,7 +29,11 @@ A API escuta em `http://localhost:9999/v1`. Rotas públicas: `GET /v1/health`, `
 | Tool | `update_customer` | Atualiza pelo `_id` (admin) |
 | Tool | `delete_customer` | Remove pelo `_id` (admin) |
 | Resource | `customers://api-info` | Descreve a API |
-| Prompt | `find_customer_prompt` | Pede ao agente para achar um cliente |
+| Prompt | `list_customers_prompt` | Pede ao agente para listar os clientes |
+| Prompt | `create_customer_prompt` | Pede ao agente para criar um cliente |
+| Prompt | `get_customer_prompt` | Pede ao agente para achar um cliente com `get_customer` |
+| Prompt | `update_customer_prompt` | Pede ao agente para atualizar um cliente |
+| Prompt | `delete_customer_prompt` | Pede ao agente para remover um cliente |
 
 401, 403 e 429 da API viram `UnauthorizedError`, `ForbiddenError` e `RateLimitError` no cliente HTTP do MCP.
 
@@ -40,6 +44,19 @@ A API escuta em `http://localhost:9999/v1`. Rotas públicas: `GET /v1/health`, `
 - Rate limiting por token, 90 req/min; o teste cobre o 429.
 - Servidor MCP lendo `SERVICE_TOKEN`, headers nas chamadas HTTP e o script `getServiceToken.sh`.
 - Testes da API para login, service token, RBAC, health e CRUD.
+
+## O que veio do módulo 5
+
+O MCP do módulo 5 já tinha um prompt por tool, o resource citando as cinco tools e testes que criam um cliente único e relêem depois de get, update e delete. Isso não estava neste template da aula 6.
+
+O que entrou aqui:
+
+- `list_customers_prompt`, `create_customer_prompt`, `get_customer_prompt`, `update_customer_prompt` e `delete_customer_prompt` (saiu `find_customer_prompt`).
+- O corpo de `customers://api-info` passou a nomear as cinco tools. A description da aula 6 ficou.
+- Testes de prompt e de resource sobem o MCP com token dummy, sem pedir service token na API.
+- Testes de tools no padrão do módulo 5, mais os casos de token inválido, id inválido e rate limit desta aula.
+
+A spec está em `specs/customers-mcp/prompts-resources-e-testes-do-modulo-5/`.
 
 ## API
 
@@ -109,7 +126,7 @@ cd customers-mcp-template
 npm test
 ```
 
-Os testes do MCP pedem um service token de admin na própria API e sobem o servidor por stdio.
+Os testes de tools pedem um service token de admin na API. Os de prompt e de resource usam um token dummy só para o processo stdio subir.
 
 ## Estrutura
 
@@ -124,7 +141,8 @@ customers-mcp-template/
   getServiceToken.sh   curl + jq para obter tokens
   .vscode/mcp.json     servidor no editor (preencha SERVICE_TOKEN)
   src/index.ts         recusa subir sem SERVICE_TOKEN
-  src/mcp/server.ts    tools, resource e prompt
+  src/mcp/server.ts    tools, cinco prompts e resource
+  src/mcp/prompts/     um prompt por tool
   src/infrastructure/customer-http-client.ts  Bearer + 401/403/429
   src/domain/errors.ts Unauthorized, Forbidden, RateLimit
 ```
